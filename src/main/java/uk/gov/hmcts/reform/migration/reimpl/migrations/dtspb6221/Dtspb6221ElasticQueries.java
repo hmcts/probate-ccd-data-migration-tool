@@ -32,7 +32,7 @@ public class Dtspb6221ElasticQueries {
                     "must_not": [
                         {
                             "terms": {
-                                "state": [
+                                "state.keyword": [
                                     "BOCaseMatchingReissue",
                                     "BOCaseStoppedReissue",
                                     "BOExaminingReissue",
@@ -104,7 +104,7 @@ public class Dtspb6221ElasticQueries {
                         "must_not": [
                             {
                                 "terms": {
-                                    "state": [
+                                    "state.keyword": [
                                         "BOCaseMatchingReissue",
                                         "BOCaseStoppedReissue",
                                         "BOExaminingReissue",
