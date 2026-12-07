@@ -19,6 +19,7 @@ import uk.gov.hmcts.reform.migration.reimpl.dto.UserToken;
 import uk.gov.hmcts.reform.migration.reimpl.service.ElasticSearchHandler;
 import uk.gov.hmcts.reform.migration.reimpl.service.MigrationHandler;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -139,13 +140,21 @@ public class Dtspb6221RollbackMigrationHandler
 
         final List<CaseEventDetail> caseEvents =
             caseEventsApi.findEventDetailsForCase(
-                migrationEvent.userToken().getBearerToken(),
-                migrationEvent.s2sToken().s2sToken(),
-                migrationEvent.userToken().userDetails().getId(),
-                caseDetails.getJurisdiction(),
-                caseDetails.getCaseTypeId(),
-                caseDetails.getId().toString()
-            );
+                    migrationEvent.userToken().getBearerToken(),
+                    migrationEvent.s2sToken().s2sToken(),
+                    migrationEvent.userToken().userDetails().getId(),
+                    caseDetails.getJurisdiction(),
+                    caseDetails.getCaseTypeId(),
+                    caseDetails.getId().toString()
+                )
+                .stream()
+                .sorted(
+                    Comparator.comparing(
+                        CaseEventDetail::getCreatedDate,
+                        Comparator.nullsLast(Comparator.naturalOrder())
+                    ).reversed()
+                )
+                .toList();
 
         final String originalLocation =
             findOriginalLocation(caseEvents);

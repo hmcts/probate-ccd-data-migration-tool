@@ -129,12 +129,20 @@ public class Dtspb6221ElasticQueries {
             """
         );
 
-        return elasticSearchQueryUtils.addSearchAfter(
-            elasticSearchQueryUtils.addSize(
-                rollbackQuery,
-                size
-            ),
-            fromReference
+        final JSONObject searchAfterQuery =
+            elasticSearchQueryUtils.addSearchAfter(
+                elasticSearchQueryUtils.addSize(
+                    rollbackQuery,
+                    size
+                ),
+                fromReference
+            );
+
+        log.info(
+            "DTSPB-6221 rollback query: {}",
+            searchAfterQuery.toString(2)
         );
+
+        return searchAfterQuery;
     }
 }
