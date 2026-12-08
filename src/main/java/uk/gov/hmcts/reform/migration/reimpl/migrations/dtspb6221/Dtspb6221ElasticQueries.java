@@ -28,20 +28,6 @@ public class Dtspb6221ElasticQueries {
                                 ]
                             }
                         }
-                    ],
-                    "must_not": [
-                        {
-                            "terms": {
-                                "state.keyword": [
-                                    "BOCaseMatchingReissue",
-                                    "BOCaseStoppedReissue",
-                                    "BOExaminingReissue",
-                                    "BOGrantIssued",
-                                    "BOGrantIssuedRegistrarEscalation",
-                                    "BOPostGrantIssued"
-                                ]
-                            }
-                        }
                     ]
                 }
             },
@@ -98,20 +84,6 @@ public class Dtspb6221ElasticQueries {
                             {
                                 "term": {
                                     "data.registryLocation.keyword": "ctsc"
-                                }
-                            }
-                        ],
-                        "must_not": [
-                            {
-                                "terms": {
-                                    "state.keyword": [
-                                        "BOCaseMatchingReissue",
-                                        "BOCaseStoppedReissue",
-                                        "BOExaminingReissue",
-                                        "BOGrantIssued",
-                                        "BOGrantIssuedRegistrarEscalation",
-                                        "BOPostGrantIssued"
-                                    ]
                                 }
                             }
                         ]

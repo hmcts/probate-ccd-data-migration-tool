@@ -45,22 +45,13 @@ class Dtspb6221ElasticQueriesTest {
 
         String queryString = query.toString();
 
-        assertThat(queryString).contains("London")
+        assertThat(queryString)
+            .contains("registryLocation.keyword")
+            .contains("London")
             .contains("Manchester")
             .contains("Birmingham")
             .contains("Bristol")
-
-            .contains("BOCaseMatchingReissue")
-
-            .contains("BOCaseStoppedReissue")
-
-            .contains("BOExaminingReissue")
-
-            .contains("BOGrantIssued")
-
-            .contains("BOGrantIssuedRegistrarEscalation")
-
-            .contains("BOPostGrantIssued");
+            .contains("reference.keyword");
     }
 
     @Test

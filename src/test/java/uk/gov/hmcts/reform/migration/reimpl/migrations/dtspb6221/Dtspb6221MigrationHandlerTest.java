@@ -105,7 +105,7 @@ class Dtspb6221MigrationHandlerTest {
     }
 
     @Test
-    void shouldNotMigrateCaseWhenStateExcluded() {
+    void shouldMigrateCaseWhenLocationSupported() {
         MigrationEvent migrationEvent = mock(MigrationEvent.class);
         StartEventResponse startEventResponse = mock(StartEventResponse.class);
         CaseDetails caseDetails = mock(CaseDetails.class);
@@ -126,7 +126,7 @@ class Dtspb6221MigrationHandlerTest {
             .thenReturn("BOCaseMatchingReissue");
 
         assertThat(handler.shouldMigrateCase(migrationEvent))
-            .isFalse();
+            .isTrue();
     }
 
     @Test
@@ -200,31 +200,6 @@ class Dtspb6221MigrationHandlerTest {
 
         when(caseDetails.getState())
             .thenReturn("BOReadyToIssue");
-
-        assertThat(handler.shouldMigrateCase(migrationEvent))
-            .isFalse();
-    }
-
-    @Test
-    void shouldNotMigrateCaseWhenStateNull() {
-        MigrationEvent migrationEvent = mock(MigrationEvent.class);
-        StartEventResponse startEventResponse = mock(StartEventResponse.class);
-        CaseDetails caseDetails = mock(CaseDetails.class);
-
-        Map<String, Object> data = new HashMap<>();
-        data.put("registryLocation", "London");
-
-        when(migrationEvent.startEventResponse())
-            .thenReturn(startEventResponse);
-
-        when(startEventResponse.getCaseDetails())
-            .thenReturn(caseDetails);
-
-        when(caseDetails.getData())
-            .thenReturn(data);
-
-        when(caseDetails.getState())
-            .thenReturn(null);
 
         assertThat(handler.shouldMigrateCase(migrationEvent))
             .isFalse();

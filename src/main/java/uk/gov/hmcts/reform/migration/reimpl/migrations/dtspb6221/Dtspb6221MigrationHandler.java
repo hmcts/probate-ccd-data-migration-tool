@@ -41,15 +41,6 @@ public class Dtspb6221MigrationHandler implements MigrationHandler {
         "Bristol"
     );
 
-    static final Set<String> EXCLUDED_STATES = Set.of(
-        "BOCaseMatchingReissue",
-        "BOCaseStoppedReissue",
-        "BOExaminingReissue",
-        "BOGrantIssued",
-        "BOGrantIssuedRegistrarEscalation",
-        "BOPostGrantIssued"
-    );
-
     static final String MIGRATION_SUMMARY =
         "DTSPB-6221 - Update Registry Locations";
 
@@ -150,14 +141,7 @@ public class Dtspb6221MigrationHandler implements MigrationHandler {
             return false;
         }
 
-        String state = caseDetails.getState();
-
-        if (state == null) {
-            return false;
-        }
-
-        return LOCATIONS_TO_MIGRATE.contains(registryLocation)
-            && !EXCLUDED_STATES.contains(state);
+        return LOCATIONS_TO_MIGRATE.contains(registryLocation);
     }
 
     @Override
