@@ -66,9 +66,39 @@ class Dtspb6221ElasticQueriesTest {
 
         assertThat(queryString)
             .contains("registryLocation.keyword")
-
             .contains("ctsc")
-
+            .contains("last_modified")
+            .contains("now-1d")
             .contains("reference.keyword");
+
+        // Verify the rollback query contains both filters
+        JSONObject boolQuery = query
+            .getJSONObject("query")
+            .getJSONObject("bool");
+
+        assertThat(boolQuery.getJSONArray("filter").length())
+            .isEqualTo(2);
+
+        // Verify the registry location filter
+        JSONObject registryLocationFilter = boolQuery
+            .getJSONArray("filter")
+            .getJSONObject(0)
+            .getJSONObject("term");
+
+        assertThat(
+            registryLocationFilter.getString(
+                "data.registryLocation.keyword"
+            )
+        ).isEqualTo("ctsc");
+
+        // Verify the last modified date filter
+        JSONObject dateRangeFilter = boolQuery
+            .getJSONArray("filter")
+            .getJSONObject(1)
+            .getJSONObject("range")
+            .getJSONObject("last_modified");
+
+        assertThat(dateRangeFilter.getString("gte"))
+            .isEqualTo("now-1d");
     }
 }

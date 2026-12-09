@@ -85,6 +85,13 @@ public class Dtspb6221ElasticQueries {
                                 "term": {
                                     "data.registryLocation.keyword": "ctsc"
                                 }
+                            },
+                            {
+                                "range": {
+                                    "last_modified": {
+                                        "gte": "now-1d"
+                                    }
+                                }
                             }
                         ]
                     }
