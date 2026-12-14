@@ -194,7 +194,7 @@ dependencies {
   implementation group: 'org.springframework.boot', name:'spring-boot-restclient'
   implementation group: 'com.github.hmcts', name: 'idam-java-client', version: '4.1.0-CCD-8220'
   implementation group: 'com.github.hmcts', name: 'service-auth-provider-java-client', version: '6.1.2'
-  implementation group: 'com.github.hmcts', name: 'core-case-data-store-client', version: '5.4.0'
+  implementation group: 'com.github.hmcts', name: 'core-case-data-store-client', version: '6.1.0'
   implementation group: 'com.github.hmcts.java-logging', name: 'logging', version: '8.0.0'
   implementation ('net.logstash.logback:logstash-logback-encoder:9.0') {
     exclude group: 'tools.jackson.core', module: 'jackson-core'
