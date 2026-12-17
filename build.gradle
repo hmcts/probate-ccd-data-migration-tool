@@ -217,7 +217,7 @@ dependencies {
   implementation group: 'org.springframework.security', name: 'spring-security-config'
 
   testImplementation group: 'org.springframework.boot', name: 'spring-boot-starter-test'
-  testImplementation group: 'org.wiremock', name: 'wiremock', version: '3.13.2'
+  testImplementation group: 'org.wiremock', name: 'wiremock', version: '3.13.3'
   testImplementation group: 'io.rest-assured', name: 'rest-assured', version: '7.0.0'
   testImplementation group: 'com.github.npathai', name: 'hamcrest-optional', version: '2.0.0'
 
